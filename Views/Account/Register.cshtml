@@ -1,0 +1,79 @@
+@model JwtMvcDemo.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="auth-card">
+
+    <div class="brand">JWT MVC</div>
+
+    <h1>Đăng ký</h1>
+
+    <p class="subtitle">Tạo tài khoản mới</p>
+
+    <form asp-controller="Account"
+          asp-action="Register"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="error"></div>
+
+        <div class="form-group">
+            <label asp-for="FullName">Họ và tên</label>
+
+            <input asp-for="FullName"
+                   placeholder="Nhập họ tên" />
+
+            <span asp-validation-for="FullName"
+                  class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+
+            <input asp-for="Email"
+                   placeholder="example@email.com" />
+
+            <span asp-validation-for="Email"
+                  class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password">Mật khẩu</label>
+
+            <input asp-for="Password"
+                   type="password" />
+
+            <span asp-validation-for="Password"
+                  class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword">
+                Xác nhận mật khẩu
+            </label>
+
+            <input asp-for="ConfirmPassword"
+                   type="password" />
+
+            <span asp-validation-for="ConfirmPassword"
+                  class="error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Tạo tài khoản
+        </button>
+
+    </form>
+
+    <p class="footer-text">
+        Đã có tài khoản?
+
+        <a asp-controller="Account"
+           asp-action="Login">
+            Đăng nhập
+        </a>
+    </p>
+
+</div>

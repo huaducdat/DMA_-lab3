@@ -1,0 +1,68 @@
+@model JwtMvcDemo.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="auth-card">
+
+    <div class="brand">JWT MVC</div>
+
+    <h1>Đăng nhập</h1>
+
+    <p class="subtitle">
+        Chào mừng bạn quay trở lại
+    </p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-controller="Account"
+          asp-action="Login"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="error">
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Email</label>
+
+            <input asp-for="Email"
+                   placeholder="example@email.com" />
+
+            <span asp-validation-for="Email"
+                  class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password">Mật khẩu</label>
+
+            <input asp-for="Password"
+                   type="password"
+                   placeholder="Nhập mật khẩu" />
+
+            <span asp-validation-for="Password"
+                  class="error"></span>
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Đăng nhập
+        </button>
+
+    </form>
+
+    <p class="footer-text">
+        Chưa có tài khoản?
+
+        <a asp-controller="Account"
+           asp-action="Register">
+            Đăng ký
+        </a>
+    </p>
+
+</div>

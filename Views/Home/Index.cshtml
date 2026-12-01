@@ -1,0 +1,62 @@
+﻿@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Trang cá nhân";
+
+    var email = User.FindFirst(
+        ClaimTypes.Email)?.Value;
+
+    var role = User.FindFirst(
+        ClaimTypes.Role)?.Value;
+
+    var userId = User.FindFirst(
+        ClaimTypes.NameIdentifier)?.Value;
+}
+
+<div class="auth-card">
+
+    <div class="brand">JWT MVC</div>
+
+    <div class="success">
+        Xác thực JWT thành công
+    </div>
+
+    <h1>Trang cá nhân</h1>
+
+    <p>Xin chào, <strong>@User.Identity?.Name</strong></p>
+
+    <div class="user-info">
+
+        <p>
+            <strong>ID:</strong>
+            @userId
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            @email
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            @role
+        </p>
+
+        <p>
+            <strong>Authentication:</strong>
+            JWT Bearer
+        </p>
+
+    </div>
+
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post">
+
+        <button type="submit" class="btn-danger">
+            Đăng xuất
+        </button>
+
+    </form>
+
+</div>
