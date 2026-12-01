@@ -7,3 +7,5 @@ $rng.GetBytes($bytes)
 $key = [Convert]::ToBase64String($bytes)
 dotnet user-secrets set "Jwt:Key" $key
 $rng.Dispose()
+//
+sau khi chạy mở đường dẫn: {host}/Account/Login
